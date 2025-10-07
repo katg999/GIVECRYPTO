@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/solid";
+import Group1Logo from '../assets/images/Group1.png'; 
 
 const Navbar = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -9,9 +10,10 @@ const Navbar = () => {
   const location = useLocation();
 
   const navItems = [
-    { name: "About Us", path: "/about-us" },
-    { name: "How It Works", path: "/" },
-    { name: "Solutions", path: "/solutions" }, // Simplified version without subItems
+    { name: "For NGOs", path: "/about-us" },
+    { name: "For Donors", path: "/" },
+    { name: "About", path: "/about" },
+    { name: "Resources", path: "/resoiurces" },
   ];
 
   // Close mobile menu when resizing to desktop
@@ -54,16 +56,31 @@ const Navbar = () => {
         >
           <div className="flex justify-between items-center px-4">
             {/* Brand */}
-            <Link
-              to="/"
-              className="text-xl md:text-2xl font-bold text-blue-600" // Using Tailwind's blue-600
-              onClick={() => {
-                setActiveDropdown(null);
-                setMobileMenuOpen(false);
-              }}
-            >
-              SandiAI
-            </Link>
+            <div className="flex items-center space-x-2">
+                 <img 
+                 src={Group1Logo}
+                 alt="Give Crypto Logo"
+                 className="w-8 h-8"
+                />
+              <Link
+                  to="/"
+                  className="text-xl md:text-2xl font-bold text-gray-900"
+                  style={{
+                  fontFamily: 'Sora, sans-serif',
+                  fontWeight: 700,
+                  fontSize: '19.34px',
+                  lineHeight: '100%',
+                  letterSpacing: '-0.03em',
+                   }}
+                   onClick={() => {
+                  setActiveDropdown(null);
+                  setMobileMenuOpen(false);
+                  }}
+                >
+               Give Crypto
+             </Link>
+             </div> 
+
 
             {/* Desktop Menu */}
             <div className="hidden md:flex items-center space-x-6 lg:space-x-8">
@@ -123,7 +140,7 @@ const Navbar = () => {
                   <Link
                     key={item.name}
                     to={item.path}
-                    className={`text-sm lg:text-base font-medium ${
+                    className={`text-sm lg:text-base font-medium bg-[#71879C0F] ${
                       isActive(item.path)
                         ? "text-blue-600"
                         : "text-gray-800 hover:text-blue-600"
@@ -138,10 +155,25 @@ const Navbar = () => {
             {/* Desktop Button */}
             <div className="hidden md:block">
               <button
-                onClick={() => window.voiceflow?.chat?.open?.()}
+                className="bg-[#71879C0F] hover:bg-[#71879C0F] text-black font-medium py-2 px-4 lg:px-6 rounded-full transition text-sm lg:text-base"
+              >
+                Login 
+              </button>
+            </div>
+
+            <div className="hidden md:block">
+              <button
+                className="bg-green-600 hover:bg-green-700 text-white font-medium py-2 px-4 lg:px-6 rounded-full transition text-sm lg:text-base"
+              >
+                Register
+              </button>
+            </div>
+
+            <div className="hidden md:block">
+              <button
                 className="bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 lg:px-6 rounded-full transition text-sm lg:text-base"
               >
-                Talk To SandiAI
+                Donate Now
               </button>
             </div>
 
@@ -154,110 +186,7 @@ const Navbar = () => {
                 <Bars3Icon className="w-6 h-6 text-gray-800" />
               </button>
             </div>
-          </div>
-
-          {/* Mobile Menu Drawer */}
-          <div
-            className={`fixed top-0 right-0 h-full w-4/5 max-w-sm bg-white shadow-xl transform transition-transform duration-300 ease-in-out z-50 ${
-              mobileMenuOpen ? "translate-x-0" : "translate-x-full"
-            }`}
-          >
-            <div className="p-4 flex justify-between items-center border-b">
-              <span className="text-lg font-semibold">Menu</span>
-              <button
-                onClick={toggleMobileMenu}
-                className="p-2 rounded-full focus:outline-none focus:ring-2 focus:ring-blue-500"
-              >
-                <XMarkIcon className="w-6 h-6 text-gray-800" />
-              </button>
-            </div>
-            <div className="overflow-y-auto h-[calc(100%-60px)]">
-              <nav className="p-4 space-y-4">
-                {navItems.map((item, index) =>
-                  item.subItems ? (
-                    <div key={item.name}>
-                      <button
-                        onClick={() => toggleDropdown(index)}
-                        className={`flex items-center justify-between w-full text-left text-base font-medium ${
-                          isActive(item.path) ||
-                          item.subItems.some((sub) => isActive(sub.path))
-                            ? "text-blue-600"
-                            : "text-gray-800"
-                        }`}
-                      >
-                        {item.name}
-                        <svg
-                          className={`ml-1 w-4 h-4 transition-transform ${
-                            activeDropdown === index ? "rotate-180" : ""
-                          }`}
-                          fill="none"
-                          stroke="currentColor"
-                          viewBox="0 0 24 24"
-                        >
-                          <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth={2}
-                            d="M19 9l-7 7-7-7"
-                          />
-                        </svg>
-                      </button>
-                      <div
-                        className={`pl-4 mt-2 space-y-2 overflow-hidden transition-all duration-200 ${
-                          activeDropdown === index
-                            ? "max-h-96 opacity-100"
-                            : "max-h-0 opacity-0"
-                        }`}
-                      >
-                        {item.subItems.map((sub) => (
-                          <Link
-                            key={sub.name}
-                            to={sub.path}
-                            onClick={toggleMobileMenu}
-                            className={`block py-2 text-sm ${
-                              isActive(sub.path)
-                                ? "text-blue-600 font-medium"
-                                : "text-gray-700"
-                            }`}
-                          >
-                            {sub.name}
-                          </Link>
-                        ))}
-                      </div>
-                    </div>
-                  ) : (
-                    <Link
-                      key={item.name}
-                      to={item.path}
-                      onClick={toggleMobileMenu}
-                      className={`block text-base font-medium ${
-                        isActive(item.path) ? "text-blue-600" : "text-gray-800"
-                      }`}
-                    >
-                      {item.name}
-                    </Link>
-                  )
-                )}
-                <button
-                  onClick={() => {
-                    toggleMobileMenu();
-                    window.voiceflow?.chat?.open?.();
-                  }}
-                  className="mt-6 w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-full transition"
-                >
-                  Talk To Our Assistant
-                </button>
-              </nav>
-            </div>
-          </div>
-
-          {/* Overlay when mobile menu is open */}
-          {mobileMenuOpen && (
-            <div
-              onClick={toggleMobileMenu}
-              className="fixed inset-0 bg-black bg-opacity-30 z-40"
-            />
-          )}
+          </div>     
         </nav>
       </div>
     </div>
