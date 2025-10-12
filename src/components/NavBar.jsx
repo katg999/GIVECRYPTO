@@ -92,8 +92,8 @@ const Navbar = () => {
           className={`text-sm lg:text-base font-medium flex items-center ${
             isActive(item.path) ||
             item.subItems.some((sub) => isActive(sub.path))
-              ? "text-blue-600"
-              : "text-gray-800 hover:text-blue-600"
+              ? "text-gray-800"
+              : "text-gray-800"
           }`}
         >
           {item.name}
@@ -127,8 +127,8 @@ const Navbar = () => {
               onClick={() => setActiveDropdown(null)}
               className={`block px-4 py-2 text-sm hover:bg-gray-50 ${
                 isActive(sub.path)
-                  ? "text-blue-600 font-medium bg-blue-50"
-                  : "text-gray-700"
+                  ? "text-gray-800"
+                  : "text-gray-800"
               }`}
             >
               {sub.name}
@@ -142,8 +142,8 @@ const Navbar = () => {
         to={item.path}
         className={`text-sm lg:text-base font-medium ${
           isActive(item.path)
-            ? "text-blue-600"
-            : "text-gray-800 hover:text-blue-600"
+            ? "text-gray-800"
+            : "text-gray-800 "
         }`}
       >
         {item.name}
