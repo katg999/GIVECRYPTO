@@ -10,10 +10,10 @@ const DayLight = () => {
         <div className="flex items-center justify-center">
           <div className="relative flex">
             <button className="bg-[#187B43] text-white font-['SF_Pro_Rounded'] font-medium text-[16px] leading-[24px] tracking-[0%] text-center align-middle capitalize py-3 px-8 rounded-full relative z-10 -mr-4 border-2 border-[#187B43]">
-              NGOs
+              NGOS
             </button>
             <button className="bg-[#E7F6EB] text-[#2D2D2D] font-['SF_Pro_Rounded'] font-medium text-[16px] leading-[24px] tracking-[0%] text-center align-middle capitalize py-3 px-8 rounded-full border-2 border-[#E7F6EB]">
-              Donors
+              DonorS
             </button>
           </div>
         </div>
