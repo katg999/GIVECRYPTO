@@ -1,75 +1,135 @@
 import React from "react";
-import IrrigationImg from "../assets/images/Irrigation.png";
-import RainWaterImg from "../assets/images/RainWater.png";
-import SanitationImg from "../assets/images/Sanitation.png";
-import VillageImg from "../assets/images/Village.png";
+import SaveStreetChildren from "../assets/images/looogo.webp";
+import PadrePio from "../assets/images/PAPIRUDE.png";
+import HandsForHope from "../assets/images/HandsForHope.jpg";
+import LoveUgandaFoundation from "../assets/images/LoveUganda.png";
+import WellsOfLife from "../assets/images/WLLSOFLIFE.avif";
 
 const Funded = () => {
-  const cards = [
+  const testimonialCards = [
     {
       id: 1,
-      image: IrrigationImg,
-      heading: "Irrigation Systems",
-      body: "Drip and sprinkler systems for farmers who need efficient water use.",
-      imageLeft: true,
+      logo: SaveStreetChildren,
+      organization: "Save Street Children",
+      text: "We receive donations instantly. We can fund programs immediately & reach donors worldwide.",
+      logoSize: "w-10 h-10"
     },
     {
       id: 2,
-      image: RainWaterImg,
-      heading: "Rain water Harvesting",
-      body: "Capture and store rainwater to provide a reliable water supply.",
-      imageLeft: false,
+      logo: PadrePio,
+      organization: "Padre Pio Foundation",
+      text: "Supporting African NGOs has never been easier. Crypto donations are fast, secure, and transparent.",
+      logoSize: "w-12 h-12"
     },
     {
       id: 3,
-      image: SanitationImg,
-      heading: "Sanitation Infrastructure",
-      body: "Latrines, handwashing stations, and filtration units for schools and communities.",
-      imageLeft: true,
+      logo: HandsForHope,
+      organization: "Hands For Hope",
+      text: "Crypto funds arrive in real time and convert to local currency effortlessly. It's simple and impactful.",
+      logoSize: "w-12 h-12"
     },
-    {
-      id: 4,
-      image: VillageImg,
-      heading: "Village water Systems",
-      body: "Clean water and sanitation solutions for entire communities.",
-      imageLeft: false,
-    },
+  ];
+
+  const logos = [
+    SaveStreetChildren,
+    PadrePio,
+    HandsForHope,
+    LoveUgandaFoundation,
+    WellsOfLife,
   ];
 
   return (
     <section className="py-12 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
-      <div className="text-center mb-12">
-        <h2 className="font-onest font-semibold text-[44px] leading-[52px] tracking-[0%] mb-4">
-          Finance solutions that make an Impact
+      {/* Top Section */}
+      <div className="text-center mb-16">
+        <h2 
+          className="font-[SF_Pro_Rounded] font-semibold mb-8"
+          style={{
+            fontSize: '34px',
+            lineHeight: '60px',
+            letterSpacing: '0px',
+            color: '#203B28'
+          }}
+        >
+          Join NGOs receiving crypto donations today
         </h2>
-        <p className="font-onest font-normal text-[17px] leading-[100%] tracking-[0%] text-[#475569] max-w-2xl mx-auto">
-          Through our platform, you can secure financing for what matters most
-        </p>
-      </div>
-
-      <div className="space-y-6">
-        {cards.map((card) => (
-          <div
-            key={card.id}
-            className={`flex flex-col ${
-              card.imageLeft ? "md:flex-row" : "md:flex-row-reverse"
-            } items-center gap-6 bg-white rounded-lg shadow-md p-5`}
-          >
-            <div className="md:w-2/5">
+        
+        {/* Logos Grid */}
+        <div className="flex flex-wrap justify-center items-center gap-8 md:gap-12 mb-16">
+          {logos.map((logo, index) => (
+            <div key={index} className="flex items-center justify-center">
               <img
-                src={card.image}
-                alt={card.heading}
-                className="w-full h-auto max-h-[220px] object-contain rounded-lg"
+                src={logo}
+                alt={`Logo ${index + 1}`}
+                className="h-12 md:h-16 object-contain max-w-[120px] md:max-w-[150px]"
               />
             </div>
-            <div className="md:w-3/5 text-center md:text-left p-2">
-              <h3 className="font-onest font-semibold text-xl mb-2">
-                {card.heading}
-              </h3>
-              <p className="font-onest text-base">{card.body}</p>
-            </div>
+          ))}
+        </div>
+
+        {/* Voices of Impact Section */}
+        <div className="text-center">
+          <h3 
+            className="font-[SF_Pro_Rounded] font-semibold mb-16"
+            style={{
+              fontSize: '56px',
+              lineHeight: '60px',
+              letterSpacing: '0px',
+              color: '#203B28'
+            }}
+          >
+            Voices of Impact
+          </h3>
+
+          {/* Testimonial Cards - Smaller to fit on single line */}
+          <div className="flex flex-col md:flex-row justify-center items-stretch gap-6 md:gap-8 max-w-6xl mx-auto">
+            {testimonialCards.map((card) => (
+              <div
+                key={card.id}
+                className="rounded-2xl flex flex-col items-center text-center"
+                style={{
+                  border: '4px solid #E7F6EB',
+                  width: '320px',
+                  height: '260px',
+                  gap: '10px',
+                  backgroundColor: '#F5FBF6',
+                  padding: '28px 20px',
+                }}
+              >
+                {/* Logo and Organization Name */}
+                <div className="flex items-center gap-3 mb-4">
+                  <img
+                    src={card.logo}
+                    alt={card.organization}
+                    className={`${card.logoSize} object-contain rounded-full`}
+                  />
+                  <span 
+                    className="font-[SF_Pro_Rounded] font-medium"
+                    style={{
+                      fontSize: '15px',
+                      color: '#2D2D2D'
+                    }}
+                  >
+                    {card.organization}
+                  </span>
+                </div>
+
+                {/* Testimonial Text */}
+                <p 
+                  className="font-[SF_Pro_Rounded] font-medium"
+                  style={{
+                    fontSize: '17px',
+                    lineHeight: '22px',
+                    letterSpacing: '0%',
+                    color: '#2D2D2DE5'
+                  }}
+                >
+                  {card.text}
+                </p>
+              </div>
+            ))}
           </div>
-        ))}
+        </div>
       </div>
     </section>
   );
