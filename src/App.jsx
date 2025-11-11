@@ -5,7 +5,6 @@ import DayLight from "./components/DayLight";
 import HowItWorks from "./components/HowItWorks";
 import Fund from "./components/Fund";
 import Choose from "./components/Choose";
-import Ready from "./components/Ready";
 import Footer from "./components/Footer";
 import AboutUs from "./components/AboutUs";
 import Solutions from "./components/Solutions";
@@ -24,7 +23,6 @@ export default function App() {
               <HowItWorks />
               <Fund />
               <Choose />
-              <Ready />
               <Footer />
             </>
           }

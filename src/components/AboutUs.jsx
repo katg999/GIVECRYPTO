@@ -9,7 +9,6 @@ import image32 from "../assets/images/image 46.png";
 import image45 from "../assets/images/image 45.png";
 import image47 from "../assets/images/image 47.png";
 import Choose from "../components/Choose";
-import Ready from "../components/Ready";
 import Footer from "../components/Footer";
 
 const AboutUs = () => {
@@ -148,17 +147,6 @@ const AboutUs = () => {
       {/* Choose Component */}
       <Choose />
 
-      {/* Customized Ready Component */}
-      <Ready
-        title="Ready to bring clean water to your community?"
-        description="Join our network of partners and start your water project today."
-        primaryButtonText="Get Started"
-        secondaryButtonText="Contact Us"
-        onPrimaryClick={() => navigate("/apply")}
-        onSecondaryClick={() => navigate("/contact")}
-      />
-
-      {/* Footer */}
       <Footer />
     </div>
   );

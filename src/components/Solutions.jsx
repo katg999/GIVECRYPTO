@@ -4,7 +4,7 @@ import image40 from "../assets/images/image 40.png";
 import image41 from "../assets/images/image 41.png";
 import image42 from "../assets/images/image 42.png";
 import image44 from "../assets/images/image 44.png";
-import Ready from "../components/Ready";
+
 import Footer from "../components/Footer";
 
 const Solutions = () => {
