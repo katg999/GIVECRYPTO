@@ -1,116 +1,238 @@
 import React from "react";
-import XIcon from "../assets/images/X.svg";
-import LinkedInIcon from "../assets/images/Linkeldn.svg";
-import InstagramIcon from "../assets/images/Instagram.svg";
+import Group1Logo from '../assets/images/Group1.png';
 
 const Footer = () => {
   return (
-    <footer className="w-full py-8 sm:py-12 px-4 sm:px-6 lg:px-8 bg-white">
+    <footer className="w-full py-8 sm:py-12 px-4 sm:px-6 lg:px-8 bg-[#2D2D2D]">
       <div className="max-w-6xl mx-auto">
-        <div className="flex flex-col lg:flex-row justify-between gap-8 sm:gap-12">
-          {/* Left Side - Branding */}
-          <div className="lg:w-1/3">
-            <div className="mb-4 sm:mb-6">
-              <h3 className="font-onest font-semibold text-xl sm:text-[22px] leading-[1.2] tracking-[0%] text-black mb-3 sm:mb-4">
-                DayLight Solar
-              </h3>
-              <p className="font-onest font-medium text-sm sm:text-[16px] leading-[1.4] sm:leading-[21px] tracking-[-0.02em] text-[#64748B]">
-                Helping you to access clean water - fast, smart and affordable
-              </p>
-            </div>
-            <div className="flex space-x-4 sm:space-x-5">
-              <a href="#" className="hover:opacity-75 transition-opacity">
-                <img
-                  src={XIcon}
-                  alt="Twitter"
-                  className="h-5 sm:h-6 w-5 sm:w-6"
-                />
-              </a>
-              <a href="#" className="hover:opacity-75 transition-opacity">
-                <img
-                  src={LinkedInIcon}
-                  alt="LinkedIn"
-                  className="h-5 sm:h-6 w-5 sm:w-6"
-                />
-              </a>
-              <a href="#" className="hover:opacity-75 transition-opacity">
-                <img
-                  src={InstagramIcon}
-                  alt="Instagram"
-                  className="h-5 sm:h-6 w-5 sm:w-6"
-                />
-              </a>
-            </div>
+        {/* Brand Section - Centered */}
+        <div className="flex flex-col items-center text-center gap-8 mb-12">
+          <div className="flex items-center space-x-2 mb-4">
+            <img 
+              src={Group1Logo}
+              alt="Give Crypto Logo"
+              className="w-8 h-8"
+            />
+            <span className="text-white"
+              style={{
+                fontFamily: 'Sora, sans-serif',
+                fontWeight: 700,
+                fontSize: '19.34px',
+                lineHeight: '100%',
+                letterSpacing: '-0.03em',
+              }}
+            >
+              Give Crypto
+            </span>
           </div>
+          <p className="text-white"
+            style={{
+              fontFamily: 'SF Pro Rounded',
+              fontWeight: 600,
+              fontSize: '49px',
+              lineHeight: '100%',
+              letterSpacing: '0%',
+            }}
+          >
+            Your Crypto can change lives
+          </p>
+        </div>
 
-          {/* Right Side - Footer Links */}
-          <div className="lg:w-2/3 grid grid-cols-2 sm:grid-cols-3 gap-6 sm:gap-8">
-            {/* Quick Links */}
-            <div>
-              <h4 className="font-onest font-semibold text-base text-[#27272A] mb-3 sm:mb-4">
-                Quick Links
-              </h4>
-              <ul className="space-y-2 sm:space-y-3">
-                {["Home", "About Us", "How it Works", "Solutions"].map(
-                  (item) => (
-                    <li key={item}>
-                      <a
-                        href="#"
-                        className="font-onest font-medium text-sm sm:text-base text-[#64748B] hover:text-[#27272A] transition-colors"
-                      >
-                        {item}
-                      </a>
-                    </li>
-                  )
-                )}
-              </ul>
-            </div>
+        {/* Main Divider */}
+        <div className="border-t border-[#FFFFFF20] my-6 sm:my-8"></div>
 
-            {/* Company */}
-            <div>
-              <h4 className="font-onest font-semibold text-base text-[#27272A] mb-3 sm:mb-4">
-                Company
-              </h4>
-              <ul className="space-y-2 sm:space-y-3">
-                <li>
+        {/* Footer Links Section */}
+        <div className="flex flex-col lg:flex-row justify-between gap-8 sm:gap-12">
+          {/* Quick Links Column */}
+          <div className="pr-4 border-r border-[#FFFFFF20] text-center" style={{width: '200px', height: '316px', gap: '32px'}}>
+            <h4 className="mb-4 uppercase"
+              style={{
+                fontFamily: 'SF Pro Rounded',
+                fontWeight: 700,
+                fontSize: '14px',
+                lineHeight: '20px',
+                letterSpacing: '3px',
+                color: '#FFFFFF66',
+              }}
+            >
+              QUICK LINKS
+            </h4>
+            <ul className="space-y-3">
+              {["Home", "NGOs", "Resources", "Blog", "Contact"].map((item) => (
+                <li key={item}>
                   <a
                     href="#"
-                    className="font-onest font-medium text-sm sm:text-base text-[#64748B] hover:text-[#27272A] transition-colors"
+                    className="transition-colors text-white"
+                    style={{
+                      fontFamily: 'SF Pro Rounded',
+                      fontWeight: 400,
+                      fontSize: '16px',
+                      lineHeight: '24px',
+                      letterSpacing: '0%',
+                    }}
                   >
-                    Contact Us
+                    {item}
                   </a>
                 </li>
-              </ul>
-            </div>
+              ))}
+            </ul>
+          </div>
 
-            {/* Legal */}
-            <div>
-              <h4 className="font-onest font-semibold text-base text-[#27272A] mb-3 sm:mb-4">
-                Legal
-              </h4>
-              <ul className="space-y-2 sm:space-y-3">
-                {["Privacy Policy", "Terms of Service"].map((item) => (
-                  <li key={item}>
-                    <a
-                      href="#"
-                      className="font-onest font-medium text-sm sm:text-base text-[#64748B] hover:text-[#27272A] transition-colors"
-                    >
-                      {item}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
+          {/* Know This Column */}
+          <div className="pr-4 border-r border-[#FFFFFF20] flex flex-col items-start ml-8" style={{width: '200px', height: '316px', gap: '32px'}}>
+            <h4 className="mb-4 uppercase"
+              style={{
+                fontFamily: 'SF Pro Rounded',
+                fontWeight: 700,
+                fontSize: '14px',
+                lineHeight: '20px',
+                letterSpacing: '3px',
+                color: '#FFFFFF66',
+              }}
+            >
+              Know this
+            </h4>
+            <ul className="space-y-3">
+              {["Terms of Use", "Privacy Policy"].map((item) => (
+                <li key={item}>
+                  <a
+                    href="#"
+                    className="transition-colors text-white"
+                    style={{
+                      fontFamily: 'SF Pro Rounded',
+                      fontWeight: 400,
+                      fontSize: '16px',
+                      lineHeight: '24px',
+                      letterSpacing: '0%',
+                    }}
+                  >
+                    {item}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Follow Us Column */}
+          <div className="pr-4 border-r border-[#FFFFFF20] flex flex-col items-start ml-8" style={{width: '200px', height: '316px', gap: '32px'}}>
+            <h4 className="mb-4 uppercase"
+              style={{
+                fontFamily: 'SF Pro Rounded',
+                fontWeight: 700,
+                fontSize: '14px',
+                lineHeight: '20px',
+                letterSpacing: '3px',
+                color: '#FFFFFF66',
+              }}
+            >
+              Follow us
+            </h4>
+            <ul className="space-y-3">
+              {["LinkedIn", "X (Formerly Twitter)"].map((item) => (
+                <li key={item}>
+                  <a
+                    href="#"
+                    className="transition-colors text-white"
+                    style={{
+                      fontFamily: 'SF Pro Rounded',
+                      fontWeight: 400,
+                      fontSize: '16px',
+                      lineHeight: '24px',
+                      letterSpacing: '0%',
+                    }}
+                  >
+                    {item}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Buttons Column */}
+          <div className="flex flex-col items-center gap-4" style={{width: '200px', height: '316px', gap: '32px'}}>
+            <button
+              className="bg-[#F0B90B] text-[#2D2D2D] font-medium rounded-full transition flex items-center justify-center gap-2 hover:bg-[#e0ae0a]"
+              style={{
+                width: '153.11270141601562px',
+                height: '56px',
+                gap: '2px',
+                borderRadius: '43px',
+                padding: '20px 24px',
+                fontSize: '16px',
+                lineHeight: '24px',
+                letterSpacing: '0%',
+                fontFamily: 'SF Pro Rounded',
+              }}
+            >
+              Start Giving
+              <svg 
+                xmlns="http://www.w3.org/2000/svg" 
+                width="24" 
+                height="24" 
+                viewBox="0 0 24 24" 
+                fill="none" 
+                stroke="currentColor" 
+                strokeWidth="2" 
+                strokeLinecap="round" 
+                strokeLinejoin="round"
+                className="w-5 h-5"
+              >
+                <path d="M22 2L11 13"/>
+                <path d="M22 2l-7 20-4-9-9-4 20-7z"/>
+              </svg>
+            </button>
+
+            <button
+              className="border border-[#F0B90B80] text-[#F0B90B] font-medium rounded-full transition flex items-center justify-center gap-2 hover:bg-[#F0B90B10]"
+              style={{
+                width: '153.11270141601562px',
+                height: '56px',
+                gap: '2px',
+                borderRadius: '43px',
+                padding: '20px 24px',
+                fontSize: '16px',
+                lineHeight: '24px',
+                letterSpacing: '0%',
+                fontFamily: 'SF Pro Rounded',
+                background: '#2D2D2D',
+              }}
+            >
+              Register NGO
+              <svg 
+                xmlns="http://www.w3.org/2000/svg" 
+                width="24" 
+                height="24" 
+                viewBox="0 0 24 24" 
+                fill="none" 
+                stroke="#F0B90B" 
+                strokeWidth="2" 
+                strokeLinecap="round" 
+                strokeLinejoin="round"
+                className="w-5 h-5"
+              >
+                <path d="M22 2L11 13"/>
+                <path d="M22 2l-7 20-4-9-9-4 20-7z"/>
+              </svg>
+            </button>
           </div>
         </div>
 
-        {/* Divider */}
-        <div className="border-t border-gray-200 my-6 sm:my-8"></div>
+        {/* Bottom Divider */}
+        <div className="border-t border-[#FFFFFF20] my-6 sm:my-8"></div>
 
         {/* Copyright */}
-        <div className="text-center sm:text-left">
-          <p className="font-onest font-medium text-xs sm:text-sm text-[#00000080]">
-            © 2025 DayLight Solar. All rights reserved.
+        <div className="text-center">
+          <p 
+            style={{
+              fontFamily: 'SF Pro Rounded',
+              fontWeight: 400,
+              fontSize: '16px',
+              lineHeight: '16px',
+              letterSpacing: '0%',
+              color: '#FFFFFF66',
+            }}
+          >
+            © 2025 Give Crypto. All rights reserved.
           </p>
         </div>
       </div>
