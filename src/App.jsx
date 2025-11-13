@@ -7,6 +7,7 @@ import Fund from "./components/Fund";
 import Choose from "./components/Choose";
 import Footer from "./components/Footer";
 import AboutUs from "./components/AboutUs";
+import Register from "./pages/Register";
 import Solutions from "./components/Solutions";
 
 export default function App() {
@@ -29,6 +30,7 @@ export default function App() {
         />
         <Route path="/about-us" element={<AboutUs />} />
         <Route path="/solutions" element={<Solutions />} />
+        <Route path="/register" element={<Register />} />
 
         {/* You can also add other routes like How It Works, etc., here later */}
       </Routes>
