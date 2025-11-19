@@ -10,10 +10,10 @@ const Navbar = () => {
   const location = useLocation();
 
   const navItems = [
-    { name: "For NGOs", path: "/about-us" },
-    { name: "For Donors", path: "/" },
+    { name: "For NGOs", path: "/for-ngos" },
+    { name: "For Donors", path: "/for-donors" },
     { name: "About", path: "/about" },
-    { name: "Resources", path: "/resoiurces" },
+    { name: "Resources", path: "/resources" },
   ];
 
   // Close mobile menu when resizing to desktop
@@ -21,6 +21,7 @@ const Navbar = () => {
     const handleResize = () => {
       if (window.innerWidth >= 768) {
         setMobileMenuOpen(false);
+        setActiveDropdown(null);
       }
     };
     window.addEventListener("resize", handleResize);
@@ -36,35 +37,43 @@ const Navbar = () => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  // Close mobile menu when route changes
+  useEffect(() => {
+    setMobileMenuOpen(false);
+    setActiveDropdown(null);
+  }, [location.pathname]);
+
   const toggleMobileMenu = () => setMobileMenuOpen(!mobileMenuOpen);
+  
   const toggleDropdown = (index) => {
     setActiveDropdown(activeDropdown === index ? null : index);
   };
+
   const isActive = (path) => location.pathname === path;
 
   return (
     <div
-      className={`fixed top-0 left-0 right-0 z-50 transition-all ${
-        isScrolled ? "bg-white shadow-sm py-0" : "py-4"
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        isScrolled ? "bg-white shadow-lg py-0" : "py-4 bg-transparent"
       }`}
     >
-      <div className="container mx-auto px-4">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <nav
-          className={`bg-white rounded-full shadow-md ${
+          className={`bg-white rounded-full shadow-md transition-all duration-300 ${
             isScrolled ? "py-2" : "py-3"
-          }`}
+          } ${mobileMenuOpen ? "rounded-b-none rounded-t-full" : ""}`}
         >
-          <div className="flex justify-between items-center px-4">
+          <div className="flex justify-between items-center px-4 sm:px-6">
             {/* Brand */}
-            <div className="flex items-center space-x-2">
+            <div className="flex items-center space-x-2 sm:space-x-3">
               <img
                 src={Group1Logo}
                 alt="Give Crypto Logo"
-                className="w-8 h-8"
+                className="w-8 h-8 sm:w-9 sm:h-9"
               />
               <Link
                 to="/"
-                className="text-xl md:text-2xl font-bold text-gray-900"
+                className="text-xl sm:text-2xl font-bold text-gray-900 hover:text-gray-700 transition-colors"
                 style={{
                   fontFamily: "Sora, sans-serif",
                   fontWeight: 700,
@@ -82,87 +91,36 @@ const Navbar = () => {
             </div>
 
             {/* Desktop Menu */}
-            <div className="hidden md:flex items-center space-x-6 lg:space-x-8 bg-[#71879C0F] rounded-full px-6 py-2">
-              {navItems.map((item, index) =>
-                item.subItems ? (
-                  <div className="relative" key={item.name}>
-                    <button
-                      onClick={() => toggleDropdown(index)}
-                      className={`text-sm lg:text-base font-medium flex items-center ${
-                        isActive(item.path) ||
-                        item.subItems.some((sub) => isActive(sub.path))
-                          ? "text-gray-800"
-                          : "text-gray-800"
-                      }`}
-                    >
-                      {item.name}
-                      <svg
-                        className={`ml-1 w-4 h-4 transition-transform ${
-                          activeDropdown === index ? "rotate-180" : ""
-                        }`}
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth={2}
-                          d="M19 9l-7 7-7-7"
-                        />
-                      </svg>
-                    </button>
-                    <div
-                      className={`absolute z-20 bg-white shadow-lg mt-2 rounded-lg w-48 overflow-hidden transition-all duration-200 ${
-                        activeDropdown === index
-                          ? "opacity-100 translate-y-0"
-                          : "opacity-0 translate-y-2 pointer-events-none"
-                      }`}
-                    >
-                      {item.subItems.map((sub) => (
-                        <Link
-                          key={sub.name}
-                          to={sub.path}
-                          onClick={() => setActiveDropdown(null)}
-                          className={`block px-4 py-2 text-sm hover:bg-gray-50 ${
-                            isActive(sub.path)
-                              ? "text-gray-800"
-                              : "text-gray-800"
-                          }`}
-                        >
-                          {sub.name}
-                        </Link>
-                      ))}
-                    </div>
-                  </div>
-                ) : (
-                  <Link
-                    key={item.name}
-                    to={item.path}
-                    className={`text-sm lg:text-base font-medium ${
-                      isActive(item.path) ? "text-gray-800" : "text-gray-800 "
-                    }`}
-                  >
-                    {item.name}
-                  </Link>
-                )
-              )}
+            <div className="hidden md:flex items-center space-x-4 lg:space-x-6 xl:space-x-8 bg-[#71879C0F] rounded-full px-4 lg:px-6 py-2">
+              {navItems.map((item, index) => (
+                <Link
+                  key={item.name}
+                  to={item.path}
+                  className={`text-sm lg:text-base font-medium transition-colors duration-200 hover:text-gray-600 ${
+                    isActive(item.path) 
+                      ? "text-gray-900 font-semibold" 
+                      : "text-gray-700"
+                  }`}
+                >
+                  {item.name}
+                </Link>
+              ))}
             </div>
-            {/* Desktop Button */}
 
+            {/* Desktop Buttons */}
             <div className="hidden md:flex items-center space-x-2 lg:space-x-3">
-              <button className="bg-[#71879C0F] hover:bg-[#71879C0F] text-black font-medium py-2 px-4 lg:px-6 rounded-full transition text-sm lg:text-base">
+              <button className="bg-[#71879C0F] hover:bg-[#71879C1A] text-gray-700 font-medium py-2 px-3 lg:px-5 rounded-full transition-all duration-200 text-sm lg:text-base hover:shadow-sm">
                 Login
               </button>
 
               <Link
                 to="/register"
-                className="bg-[#187B43] hover:bg-[#3D3D3D] text-[#FFFFFF] font-medium py-2 px-4 lg:px-6 rounded-full transition text-sm lg:text-base"
+                className="bg-[#187B43] hover:bg-[#156B3A] text-white font-medium py-2 px-3 lg:px-5 rounded-full transition-all duration-200 text-sm lg:text-base hover:shadow-md"
               >
                 Accept Donations
               </Link>
 
-              <button className="bg-[#F0B90B] hover:bg-[#3D3D3D] text-[#2D2D2D] font-medium py-2 px-4 lg:px-6 rounded-full transition text-sm lg:text-base">
+              <button className="bg-[#F0B90B] hover:bg-[#D4A309] text-[#2D2D2D] font-medium py-2 px-3 lg:px-5 rounded-full transition-all duration-200 text-sm lg:text-base hover:shadow-md">
                 Donate Now
               </button>
             </div>
@@ -171,13 +129,72 @@ const Navbar = () => {
             <div className="md:hidden">
               <button
                 onClick={toggleMobileMenu}
-                className="p-2 rounded-full focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="p-2 rounded-full focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors hover:bg-gray-100"
+                aria-label="Toggle menu"
               >
-                <Bars3Icon className="w-6 h-6 text-gray-800" />
+                {mobileMenuOpen ? (
+                  <XMarkIcon className="w-6 h-6 text-gray-800" />
+                ) : (
+                  <Bars3Icon className="w-6 h-6 text-gray-800" />
+                )}
               </button>
             </div>
           </div>
+
+          {/* Mobile Menu */}
+          <div
+            className={`md:hidden transition-all duration-300 ease-in-out overflow-hidden ${
+              mobileMenuOpen ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
+            }`}
+          >
+            <div className="px-4 sm:px-6 py-4 bg-white border-t border-gray-200 rounded-b-3xl shadow-inner">
+              {/* Mobile Navigation Items */}
+              <div className="space-y-3">
+                {navItems.map((item, index) => (
+                  <Link
+                    key={item.name}
+                    to={item.path}
+                    className={`block py-3 px-4 rounded-xl text-base font-medium transition-all duration-200 ${
+                      isActive(item.path)
+                        ? "bg-[#71879C0F] text-gray-900 border-l-4 border-[#187B43]"
+                        : "text-gray-700 hover:bg-gray-50 hover:pl-5"
+                    }`}
+                    onClick={() => setMobileMenuOpen(false)}
+                  >
+                    {item.name}
+                  </Link>
+                ))}
+              </div>
+
+              {/* Mobile Buttons */}
+              <div className="mt-6 space-y-3 border-t border-gray-200 pt-4">
+                <button className="w-full bg-[#71879C0F] hover:bg-[#71879C1A] text-gray-700 font-medium py-3 px-4 rounded-xl transition-all duration-200 text-base text-center">
+                  Login
+                </button>
+
+                <Link
+                  to="/register"
+                  className="block w-full bg-[#187B43] hover:bg-[#156B3A] text-white font-medium py-3 px-4 rounded-xl transition-all duration-200 text-base text-center"
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  Accept Donations
+                </Link>
+
+                <button className="w-full bg-[#F0B90B] hover:bg-[#D4A309] text-[#2D2D2D] font-medium py-3 px-4 rounded-xl transition-all duration-200 text-base text-center">
+                  Donate Now
+                </button>
+              </div>
+            </div>
+          </div>
         </nav>
+
+        {/* Mobile Menu Backdrop */}
+        {mobileMenuOpen && (
+          <div
+            className="fixed inset-0 bg-black bg-opacity-50 z-40 md:hidden"
+            onClick={() => setMobileMenuOpen(false)}
+          />
+        )}
       </div>
     </div>
   );
