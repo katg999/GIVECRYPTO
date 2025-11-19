@@ -1,5 +1,8 @@
 import { useState, useEffect } from 'react';
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route } from "react-router-dom"; // Remove BrowserRouter import
+import { TooltipProvider } from "./components/ui/tooltip";
+import { Toaster } from "./components/ui/toaster";
+import { SonnerToaster } from "./components/ui/sonner";
 import Navbar from "./components/NavBar";
 import Display from "./components/Display";
 import DayLight from "./components/DayLight";
@@ -11,6 +14,10 @@ import AboutUs from "./components/AboutUs";
 import Register from "./pages/Register";
 import Solutions from "./components/Solutions";
 import BitcoinDonation from "./components/BitcoinDonation";
+import ForNgos from "./pages/ForNgos";
+import ForDonors from "./pages/ForDonors";
+import Resources from "./pages/Resources";
+import About from "./pages/About";
 
 export default function App() {
   const [showBitcoinModal, setShowBitcoinModal] = useState(false);
@@ -20,7 +27,6 @@ export default function App() {
     const isHomePage = window.location.pathname === '/';
     
     if (isHomePage) {
-      // Show modal after a short delay for better UX
       const timer = setTimeout(() => {
         setShowBitcoinModal(true);
       }, 1500);
@@ -34,7 +40,10 @@ export default function App() {
   };
 
   return (
-    <>
+    <TooltipProvider>
+      <Toaster />
+      <SonnerToaster />
+      {/* Remove BrowserRouter wrapper - it's already in main.jsx */}
       <Navbar />
       {showBitcoinModal && <BitcoinDonation onClose={handleCloseModal} />}
       <Routes>
@@ -51,10 +60,14 @@ export default function App() {
             </>
           }
         />
+        <Route path="/for-ngos" element={<ForNgos />} />
+        <Route path="/for-donors" element={<ForDonors />} />
+        <Route path="/resources" element={<Resources />} />
+        <Route path="/about" element={<About />} />
         <Route path="/about-us" element={<AboutUs />} />
         <Route path="/solutions" element={<Solutions />} />
         <Route path="/register" element={<Register />} />
       </Routes>
-    </>
+    </TooltipProvider>
   );
 }
