@@ -5,14 +5,12 @@ import { Toaster } from "./components/ui/toaster";
 import { SonnerToaster } from "./components/ui/sonner";
 import Navbar from "./components/NavBar";
 import Display from "./components/Display";
-import DayLight from "./components/DayLight";
 import HowItWorks from "./components/HowItWorks";
 import Fund from "./components/Fund";
 import Choose from "./components/Choose";
 import Footer from "./components/Footer";
 import AboutUs from "./components/AboutUs";
 import Register from "./pages/Register";
-import Solutions from "./components/Solutions";
 import BitcoinDonation from "./components/BitcoinDonation";
 import ForNgos from "./pages/ForNgos";
 import ForDonors from "./pages/ForDonors";
@@ -52,7 +50,6 @@ export default function App() {
           element={
             <>
               <Display />
-              <DayLight />
               <HowItWorks />
               <Fund />
               <Choose />
@@ -65,7 +62,6 @@ export default function App() {
         <Route path="/resources" element={<Resources />} />
         <Route path="/about" element={<About />} />
         <Route path="/about-us" element={<AboutUs />} />
-        <Route path="/solutions" element={<Solutions />} />
         <Route path="/register" element={<Register />} />
       </Routes>
     </TooltipProvider>

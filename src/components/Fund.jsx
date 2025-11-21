@@ -12,21 +12,21 @@ const Funded = () => {
       logo: SaveStreetChildren,
       organization: "Save Street Children",
       text: "We receive donations instantly. We can fund programs immediately & reach donors worldwide.",
-      logoSize: "w-10 h-10"
+      logoSize: "w-8 h-8 sm:w-10 sm:h-10"
     },
     {
       id: 2,
       logo: PadrePio,
       organization: "Padre Pio Foundation",
       text: "Supporting African NGOs has never been easier. Crypto donations are fast, secure, and transparent.",
-      logoSize: "w-12 h-12"
+      logoSize: "w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12"
     },
     {
       id: 3,
       logo: HandsForHope,
       organization: "Hands For Hope",
       text: "Crypto funds arrive in real time and convert to local currency effortlessly. It's simple and impactful.",
-      logoSize: "w-12 h-12"
+      logoSize: "w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12"
     },
   ];
 
@@ -39,14 +39,14 @@ const Funded = () => {
   ];
 
   return (
-    <section className="py-12 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+    <section className="py-8 sm:py-12 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
       {/* Top Section */}
-      <div className="text-center mb-16">
+      <div className="text-center mb-12 sm:mb-16">
         <h2 
-          className="font-[SF_Pro_Rounded] font-semibold mb-8"
+          className="font-[SF_Pro_Rounded] font-semibold mb-6 sm:mb-8 px-4"
           style={{
-            fontSize: '34px',
-            lineHeight: '60px',
+            fontSize: 'clamp(1.75rem, 4vw, 2.125rem)',
+            lineHeight: 'clamp(2.25rem, 5vw, 3.75rem)',
             letterSpacing: '0px',
             color: '#203B28'
           }}
@@ -55,13 +55,13 @@ const Funded = () => {
         </h2>
         
         {/* Logos Grid */}
-        <div className="flex flex-wrap justify-center items-center gap-8 md:gap-12 mb-16">
+        <div className="flex flex-wrap justify-center items-center gap-4 sm:gap-6 md:gap-8 lg:gap-12 mb-12 sm:mb-16 px-4">
           {logos.map((logo, index) => (
-            <div key={index} className="flex items-center justify-center">
+            <div key={index} className="flex items-center justify-center flex-1 min-w-[100px] sm:min-w-[120px] md:min-w-[150px]">
               <img
                 src={logo}
                 alt={`Logo ${index + 1}`}
-                className="h-12 md:h-16 object-contain max-w-[120px] md:max-w-[150px]"
+                className="h-8 sm:h-10 md:h-12 lg:h-16 object-contain max-w-[80px] sm:max-w-[100px] md:max-w-[120px] lg:max-w-[150px]"
               />
             </div>
           ))}
@@ -70,10 +70,10 @@ const Funded = () => {
         {/* Voices of Impact Section */}
         <div className="text-center">
           <h3 
-            className="font-[SF_Pro_Rounded] font-semibold mb-16"
+            className="font-[SF_Pro_Rounded] font-semibold mb-8 sm:mb-12 md:mb-16 px-4"
             style={{
-              fontSize: '56px',
-              lineHeight: '60px',
+              fontSize: 'clamp(2rem, 6vw, 3.5rem)',
+              lineHeight: 'clamp(2.5rem, 7vw, 3.75rem)',
               letterSpacing: '0px',
               color: '#203B28'
             }}
@@ -81,32 +81,31 @@ const Funded = () => {
             Voices of Impact
           </h3>
 
-          {/* Testimonial Cards - Smaller to fit on single line */}
-          <div className="flex flex-col md:flex-row justify-center items-stretch gap-6 md:gap-8 max-w-6xl mx-auto">
+          {/* Testimonial Cards */}
+          <div className="flex flex-col lg:flex-row justify-center items-center gap-4 sm:gap-6 md:gap-8 max-w-6xl mx-auto px-4">
             {testimonialCards.map((card) => (
               <div
                 key={card.id}
-                className="rounded-2xl flex flex-col items-center text-center"
+                className="rounded-xl sm:rounded-2xl flex flex-col items-center text-center w-full max-w-sm lg:max-w-xs xl:max-w-[320px]"
                 style={{
-                  border: '4px solid #E7F6EB',
-                  width: '320px',
-                  height: '260px',
-                  gap: '10px',
+                  border: '3px solid #E7F6EB',
+                  height: 'clamp(220px, 40vw, 260px)',
+                  gap: 'clamp(8px, 2vw, 10px)',
                   backgroundColor: '#F5FBF6',
-                  padding: '28px 20px',
+                  padding: 'clamp(20px, 4vw, 28px) clamp(16px, 3vw, 20px)',
                 }}
               >
                 {/* Logo and Organization Name */}
-                <div className="flex items-center gap-3 mb-4">
+                <div className="flex items-center gap-2 sm:gap-3 mb-3 sm:mb-4">
                   <img
                     src={card.logo}
                     alt={card.organization}
-                    className={`${card.logoSize} object-contain rounded-full`}
+                    className={`${card.logoSize} object-contain rounded-full flex-shrink-0`}
                   />
                   <span 
-                    className="font-[SF_Pro_Rounded] font-medium"
+                    className="font-[SF_Pro_Rounded] font-medium text-center"
                     style={{
-                      fontSize: '15px',
+                      fontSize: 'clamp(13px, 2vw, 15px)',
                       color: '#2D2D2D'
                     }}
                   >
@@ -116,10 +115,10 @@ const Funded = () => {
 
                 {/* Testimonial Text */}
                 <p 
-                  className="font-[SF_Pro_Rounded] font-medium"
+                  className="font-[SF_Pro_Rounded] font-medium flex-1 flex items-center"
                   style={{
-                    fontSize: '17px',
-                    lineHeight: '22px',
+                    fontSize: 'clamp(14px, 2vw, 17px)',
+                    lineHeight: 'clamp(18px, 3vw, 22px)',
                     letterSpacing: '0%',
                     color: '#2D2D2DE5'
                   }}

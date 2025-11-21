@@ -6,15 +6,15 @@ const Footer = () => {
     <footer className="w-full py-8 sm:py-12 px-4 sm:px-6 lg:px-8 bg-[#2D2D2D]">
       <div className="max-w-6xl mx-auto">
         {/* Brand Section - Centered */}
-        <div className="flex flex-col items-center text-center gap-8 mb-12">
-          <div className="flex items-center space-x-2 mb-4">
-            <img src={Group1Logo} alt="Give Crypto Logo" className="w-8 h-8" />
+        <div className="flex flex-col items-center text-center gap-6 sm:gap-8 mb-8 sm:mb-12">
+          <div className="flex items-center space-x-2 mb-3 sm:mb-4">
+            <img src={Group1Logo} alt="Give Crypto Logo" className="w-6 h-6 sm:w-8 sm:h-8" />
             <span
               className="text-white"
               style={{
                 fontFamily: "Sora, sans-serif",
                 fontWeight: 700,
-                fontSize: "19.34px",
+                fontSize: "clamp(16px, 4vw, 19.34px)",
                 lineHeight: "100%",
                 letterSpacing: "-0.03em",
               }}
@@ -23,12 +23,12 @@ const Footer = () => {
             </span>
           </div>
           <p
-            className="text-white"
+            className="text-white px-4"
             style={{
               fontFamily: "SF Pro Rounded",
               fontWeight: 600,
-              fontSize: "49px",
-              lineHeight: "100%",
+              fontSize: "clamp(2rem, 6vw, 3.0625rem)",
+              lineHeight: "clamp(2.5rem, 7vw, 3.5rem)",
               letterSpacing: "0%",
             }}
           >
@@ -40,18 +40,21 @@ const Footer = () => {
         <div className="border-t border-[#FFFFFF20] my-6 sm:my-8"></div>
 
         {/* Footer Links Section */}
-        <div className="flex flex-col lg:flex-row justify-between gap-8 sm:gap-12">
+        <div className="flex flex-col lg:flex-row justify-between gap-8 sm:gap-10 lg:gap-12">
           {/* Quick Links Column */}
           <div
-            className="pr-4 border-r border-[#FFFFFF20] text-center"
-            style={{ width: "200px", height: "316px", gap: "32px" }}
+            className="lg:pr-4 lg:border-r border-[#FFFFFF20] text-center lg:text-left w-full lg:w-auto"
+            style={{
+              height: "auto",
+              gap: "clamp(1.5rem, 3vw, 2rem)",
+            }}
           >
             <h4
-              className="mb-4 uppercase"
+              className="mb-3 sm:mb-4 uppercase"
               style={{
                 fontFamily: "SF Pro Rounded",
                 fontWeight: 700,
-                fontSize: "14px",
+                fontSize: "clamp(12px, 2vw, 14px)",
                 lineHeight: "20px",
                 letterSpacing: "3px",
                 color: "#FFFFFF66",
@@ -59,16 +62,16 @@ const Footer = () => {
             >
               QUICK LINKS
             </h4>
-            <ul className="space-y-3">
+            <ul className="space-y-2 sm:space-y-3">
               {["Home", "NGOs", "Resources", "Blog", "Contact"].map((item) => (
                 <li key={item}>
                   <a
                     href="#"
-                    className="transition-colors text-white"
+                    className="transition-colors text-white hover:text-[#F0B90B] block py-1 sm:py-0"
                     style={{
                       fontFamily: "SF Pro Rounded",
                       fontWeight: 400,
-                      fontSize: "16px",
+                      fontSize: "clamp(14px, 2vw, 16px)",
                       lineHeight: "24px",
                       letterSpacing: "0%",
                     }}
@@ -82,15 +85,18 @@ const Footer = () => {
 
           {/* Know This Column */}
           <div
-            className="pr-4 border-r border-[#FFFFFF20] flex flex-col items-start ml-8"
-            style={{ width: "200px", height: "316px", gap: "32px" }}
+            className="lg:pr-4 lg:border-r border-[#FFFFFF20] flex flex-col items-center lg:items-start w-full lg:w-auto mt-6 lg:mt-0"
+            style={{
+              height: "auto",
+              gap: "clamp(1.5rem, 3vw, 2rem)",
+            }}
           >
             <h4
-              className="mb-4 uppercase"
+              className="mb-3 sm:mb-4 uppercase"
               style={{
                 fontFamily: "SF Pro Rounded",
                 fontWeight: 700,
-                fontSize: "14px",
+                fontSize: "clamp(12px, 2vw, 14px)",
                 lineHeight: "20px",
                 letterSpacing: "3px",
                 color: "#FFFFFF66",
@@ -98,16 +104,16 @@ const Footer = () => {
             >
               Know this
             </h4>
-            <ul className="space-y-3">
+            <ul className="space-y-2 sm:space-y-3 text-center lg:text-left">
               {["Terms of Use", "Privacy Policy"].map((item) => (
                 <li key={item}>
                   <a
                     href="#"
-                    className="transition-colors text-white"
+                    className="transition-colors text-white hover:text-[#F0B90B] block py-1 sm:py-0"
                     style={{
                       fontFamily: "SF Pro Rounded",
                       fontWeight: 400,
-                      fontSize: "16px",
+                      fontSize: "clamp(14px, 2vw, 16px)",
                       lineHeight: "24px",
                       letterSpacing: "0%",
                     }}
@@ -121,15 +127,18 @@ const Footer = () => {
 
           {/* Follow Us Column */}
           <div
-            className="pr-4 border-r border-[#FFFFFF20] flex flex-col items-start ml-8"
-            style={{ width: "200px", height: "316px", gap: "32px" }}
+            className="lg:pr-4 lg:border-r border-[#FFFFFF20] flex flex-col items-center lg:items-start w-full lg:w-auto mt-6 lg:mt-0"
+            style={{
+              height: "auto",
+              gap: "clamp(1.5rem, 3vw, 2rem)",
+            }}
           >
             <h4
-              className="mb-4 uppercase"
+              className="mb-3 sm:mb-4 uppercase"
               style={{
                 fontFamily: "SF Pro Rounded",
                 fontWeight: 700,
-                fontSize: "14px",
+                fontSize: "clamp(12px, 2vw, 14px)",
                 lineHeight: "20px",
                 letterSpacing: "3px",
                 color: "#FFFFFF66",
@@ -137,16 +146,16 @@ const Footer = () => {
             >
               Follow us
             </h4>
-            <ul className="space-y-3">
+            <ul className="space-y-2 sm:space-y-3 text-center lg:text-left">
               {["LinkedIn", "X (Formerly Twitter)"].map((item) => (
                 <li key={item}>
                   <a
                     href="#"
-                    className="transition-colors text-white"
+                    className="transition-colors text-white hover:text-[#F0B90B] block py-1 sm:py-0"
                     style={{
                       fontFamily: "SF Pro Rounded",
                       fontWeight: 400,
-                      fontSize: "16px",
+                      fontSize: "clamp(14px, 2vw, 16px)",
                       lineHeight: "24px",
                       letterSpacing: "0%",
                     }}
@@ -160,18 +169,21 @@ const Footer = () => {
 
           {/* Buttons Column */}
           <div
-            className="flex flex-col items-center gap-4"
-            style={{ width: "200px", height: "316px", gap: "32px" }}
+            className="flex flex-col items-center gap-3 sm:gap-4 w-full lg:w-auto mt-6 lg:mt-0"
+            style={{
+              height: "auto",
+              gap: "clamp(1.5rem, 3vw, 2rem)",
+            }}
           >
             <button
-              className="bg-[#F0B90B] text-[#2D2D2D] font-medium rounded-full transition flex items-center justify-center gap-2 hover:bg-[#e0ae0a]"
+              className="bg-[#F0B90B] text-[#2D2D2D] font-medium rounded-full transition flex items-center justify-center gap-2 hover:bg-[#e0ae0a] w-full sm:w-auto"
               style={{
-                width: "153.11270141601562px",
-                height: "56px",
+                width: "clamp(140px, 40vw, 153px)",
+                height: "clamp(48px, 8vw, 56px)",
                 gap: "2px",
                 borderRadius: "43px",
-                padding: "20px 24px",
-                fontSize: "16px",
+                padding: "clamp(16px, 4vw, 20px) clamp(20px, 4vw, 24px)",
+                fontSize: "clamp(14px, 2vw, 16px)",
                 lineHeight: "24px",
                 letterSpacing: "0%",
                 fontFamily: "SF Pro Rounded",
@@ -188,7 +200,7 @@ const Footer = () => {
                 strokeWidth="2"
                 strokeLinecap="round"
                 strokeLinejoin="round"
-                className="w-5 h-5"
+                className="w-4 h-4 sm:w-5 sm:h-5"
               >
                 <path d="M22 2L11 13" />
                 <path d="M22 2l-7 20-4-9-9-4 20-7z" />
@@ -196,14 +208,14 @@ const Footer = () => {
             </button>
 
             <button
-              className="border border-[#F0B90B80] text-[#F0B90B] font-medium rounded-full transition flex items-center justify-center gap-2 hover:bg-[#F0B90B10]"
+              className="border border-[#F0B90B80] text-[#F0B90B] font-medium rounded-full transition flex items-center justify-center gap-2 hover:bg-[#F0B90B10] w-full sm:w-auto"
               style={{
-                width: "153.11270141601562px",
-                height: "56px",
+                width: "clamp(140px, 40vw, 153px)",
+                height: "clamp(48px, 8vw, 56px)",
                 gap: "2px",
                 borderRadius: "43px",
-                padding: "20px 24px",
-                fontSize: "16px",
+                padding: "clamp(16px, 4vw, 20px) clamp(20px, 4vw, 24px)",
+                fontSize: "clamp(14px, 2vw, 16px)",
                 lineHeight: "24px",
                 letterSpacing: "0%",
                 fontFamily: "SF Pro Rounded",
@@ -221,7 +233,7 @@ const Footer = () => {
                 strokeWidth="2"
                 strokeLinecap="round"
                 strokeLinejoin="round"
-                className="w-5 h-5"
+                className="w-4 h-4 sm:w-5 sm:h-5"
               >
                 <path d="M22 2L11 13" />
                 <path d="M22 2l-7 20-4-9-9-4 20-7z" />
@@ -239,7 +251,7 @@ const Footer = () => {
             style={{
               fontFamily: "SF Pro Rounded",
               fontWeight: 400,
-              fontSize: "16px",
+              fontSize: "clamp(14px, 2vw, 16px)",
               lineHeight: "16px",
               letterSpacing: "0%",
               color: "#FFFFFF66",
