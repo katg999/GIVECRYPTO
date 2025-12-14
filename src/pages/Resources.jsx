@@ -6,23 +6,23 @@ import Footer from "../components/Footer";
 const Resources = () => {
   const resources = [
     {
-      icon: <FileText className="w-6 h-6 sm:w-8 sm:h-8 text-[#F0B90B]" />,
+      icon: <FileText className="w-6 h-6 sm:w-7 md:w-8 text-[#F0B90B]" />,
       title: "Getting Started Guide",
       description: "Complete guide to setting up crypto donations for your NGO",
-      type: "PDF Guide"
+      type: "PDF Guide",
     },
     {
-      icon: <Video className="w-6 h-6 sm:w-8 sm:h-8 text-[#187B43]" />,
+      icon: <Video className="w-6 h-6 sm:w-7 md:w-8 text-[#187B43]" />,
       title: "Crypto Donations 101",
       description: "Learn how to maximize crypto donations for your cause",
-      type: "Video"
+      type: "Video",
     },
     {
-      icon: <BookOpen className="w-6 h-6 sm:w-8 sm:h-8 text-[#F0B90B]" />,
+      icon: <BookOpen className="w-6 h-6 sm:w-7 md:w-8 text-[#F0B90B]" />,
       title: "Tax Compliance Guide",
       description: "Everything about crypto donation taxes",
-      type: "eBook"
-    }
+      type: "eBook",
+    },
   ];
 
   const handleContactSupport = () => {
@@ -32,13 +32,13 @@ const Resources = () => {
   return (
     <div className="min-h-screen bg-background">
       {/* Hero Section */}
-      <section className="pt-24 sm:pt-28 md:pt-32 pb-12 sm:pb-16 md:pb-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-[#F5FBF6] to-[#FFFAE9]">
-        <div className="container mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <section className="pt-20 md:pt-24 lg:pt-32 pb-12 md:pb-16 lg:pb-20 px-4 xs:px-6 sm:px-8 bg-gradient-to-br from-[#F5FBF6] to-[#FFFAE9]">
+        <div className="mx-auto max-w-7xl px-4 xs:px-6 sm:px-8 lg:px-12">
           <div className="text-center">
-            <h1 className="text-3xl xs:text-4xl sm:text-5xl lg:text-6xl font-bold text-[#203B28] mb-4 sm:mb-6">
+            <h1 className="text-3xl xs:text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-[#203B28] mb-4 md:mb-6">
               Resources
             </h1>
-            <p className="text-base sm:text-lg md:text-xl text-[#2D2D2D] max-w-3xl mx-auto px-4 sm:px-0">
+            <p className="text-sm xs:text-base sm:text-lg md:text-xl text-[#2D2D2D] max-w-3xl mx-auto px-2 xs:px-4 sm:px-6 lg:px-0">
               Helpful guides and resources to get started with crypto donations.
             </p>
           </div>
@@ -46,35 +46,37 @@ const Resources = () => {
       </section>
 
       {/* Resources Section */}
-      <section className="py-12 sm:py-16 md:py-20 px-4 sm:px-6 lg:px-8 bg-white">
-        <div className="container mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-center mb-8 sm:mb-10 md:mb-12 text-[#203B28]">
+      <section className="py-12 md:py-16 lg:py-20 px-4 xs:px-6 sm:px-8 bg-white">
+        <div className="mx-auto max-w-7xl px-4 xs:px-6 sm:px-8 lg:px-12">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-center mb-8 md:mb-12 text-[#203B28]">
             Helpful Resources
           </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+          <div className="grid grid-cols-1 xs:grid-cols-2 lg:grid-cols-3 gap-4 xs:gap-6 md:gap-8">
             {resources.map((resource, index) => (
-              <Card 
-                key={index} 
-                className="p-4 sm:p-5 md:p-6 hover:shadow-lg transition-all duration-300 border-2 border-[#E7F6EB] bg-white hover:border-[#187B43] group"
+              <Card
+                key={index}
+                className="p-4 xs:p-5 sm:p-6 md:p-7 hover:shadow-xl transition-all duration-300 border-2 border-[#E7F6EB] bg-white hover:border-[#187B43] group hover:-translate-y-1"
               >
-                <div className="mb-3 sm:mb-4 group-hover:scale-110 transition-transform duration-300">
+                <div className="mb-3 xs:mb-4 group-hover:scale-110 transition-transform duration-300">
                   {resource.icon}
                 </div>
-                <div className="mb-2">
-                  <span className="text-xs font-medium text-[#187B43] bg-[#F5FBF6] px-2 py-1 rounded-full">
+                <div className="mb-2 xs:mb-3">
+                  <span className="text-xs xs:text-sm font-medium text-[#187B43] bg-[#F5FBF6] px-2 xs:px-3 py-1 xs:py-1.5 rounded-full">
                     {resource.type}
                   </span>
                 </div>
-                <h3 className="text-lg sm:text-xl font-semibold mb-2 sm:mb-3 text-[#2D2D2D] group-hover:text-[#187B43] transition-colors duration-300">
+                <h3 className="text-base xs:text-lg sm:text-xl md:text-2xl font-semibold mb-2 xs:mb-3 text-[#2D2D2D] group-hover:text-[#187B43] transition-colors duration-300 line-clamp-2">
                   {resource.title}
                 </h3>
-                <p className="text-sm sm:text-base text-[#888B8E] mb-4 sm:mb-6">{resource.description}</p>
-                <Button 
-                  variant="outline" 
-                  className="w-full border-[#E7F6EB] text-[#187B43] hover:bg-[#187B43] hover:text-white transition-all duration-300 text-sm sm:text-base"
+                <p className="text-sm xs:text-base text-[#888B8E] mb-4 xs:mb-6 line-clamp-2">
+                  {resource.description}
+                </p>
+                <Button
+                  variant="outline"
+                  className="w-full border-[#E7F6EB] text-[#187B43] hover:bg-[#187B43] hover:text-white transition-all duration-300 text-sm xs:text-base group/btn"
                 >
-                  View Resource
-                  <ArrowRight className="ml-2 w-3 h-3 sm:w-4 sm:h-4" />
+                  <span>View Resource</span>
+                  <ArrowRight className="ml-2 w-3 h-3 xs:w-4 xs:h-4 group-hover/btn:translate-x-1 transition-transform" />
                 </Button>
               </Card>
             ))}
@@ -83,21 +85,21 @@ const Resources = () => {
       </section>
 
       {/* CTA Section */}
-      <section className="py-12 sm:py-16 md:py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-r from-[#187B43] to-[#203B28]">
-        <div className="container mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-4 sm:mb-6 text-white">
+      <section className="py-12 md:py-16 lg:py-20 px-4 xs:px-6 sm:px-8 bg-gradient-to-r from-[#187B43] to-[#203B28]">
+        <div className="mx-auto max-w-4xl px-4 xs:px-6 sm:px-8 lg:px-12 text-center">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-4 md:mb-6 text-white">
             Need More Help?
           </h2>
-          <p className="text-base sm:text-lg md:text-lg mb-6 sm:mb-8 text-white/90 px-4 sm:px-0">
+          <p className="text-sm xs:text-base sm:text-lg md:text-xl mb-6 md:mb-8 text-white/90 px-2 xs:px-4 md:px-0">
             Contact our team for personalized assistance with crypto donations.
           </p>
-          <Button 
-            size="lg" 
-            className="bg-[#F0B90B] hover:bg-[#e0ae0a] text-[#2D2D2D] font-medium rounded-full px-6 sm:px-8 text-sm sm:text-base"
+          <Button
+            size="lg"
+            className="bg-[#F0B90B] hover:bg-[#e0ae0a] text-[#2D2D2D] font-medium rounded-full px-4 xs:px-6 sm:px-8 text-sm xs:text-base md:text-lg hover:scale-105 transition-all duration-300 group"
             onClick={handleContactSupport}
           >
-            Contact Support
-            <ArrowRight className="ml-2 w-4 h-4 sm:w-5 sm:h-5" />
+            <span>Contact Support</span>
+            <ArrowRight className="ml-2 w-4 h-4 xs:w-5 xs:h-5 group-hover:translate-x-1 transition-transform" />
           </Button>
         </div>
       </section>
