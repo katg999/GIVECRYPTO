@@ -8,43 +8,43 @@ import UgandaImage from "../assets/images/Uganda.png";
 import BrianImage from "../assets/images/BRIAN.png";
 import CharityImage from "../assets/images/CHARITY.png";
 import AgnesImage from "../assets/images/AGNES.png";
-import Footer from "../components/Footer"; // Import Footer component
+import Footer from "../components/Footer";
 
 const About = () => {
   const teamMembers = [
     {
       image: BrianImage,
       name: "Brian Gilbert",
-      role: "Software Developer"
+      role: "Software Developer",
     },
     {
       image: CharityImage,
       name: "Charity Atuheire Barigye",
-      role: "Head of Marketing & Sales"
+      role: "Head of Marketing & Sales",
     },
     {
       image: AgnesImage,
       name: "Nassanya Agnes",
-      role: "Marketing Coordinator"
+      role: "Marketing Coordinator",
     },
   ];
 
   return (
     <div className="min-h-screen bg-background">
       {/* Hero Section */}
-      <section className="pt-32 pb-20 px-4 sm:px-6 lg:px-8 bg-white">
+      <section className="pt-24 md:pt-28 lg:pt-32 pb-16 md:pb-20 px-4 sm:px-6 lg:px-8 bg-white">
         <div className="container mx-auto max-w-6xl">
           {/* Text Row */}
-          <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-start mb-8 lg:mb-12">
+          <div className="flex flex-col lg:flex-row gap-6 lg:gap-12 items-start mb-8 lg:mb-12">
             {/* Left Column - Main Heading */}
-            <div>
-              <h1 
+            <div className="lg:w-1/2">
+              <h1
                 className="font-['SF_Pro_Rounded'] font-semibold mb-4 lg:mb-0"
                 style={{
-                  fontSize: 'clamp(2.5rem, 5vw, 3.5rem)',
-                  lineHeight: 'clamp(2.5rem, 5vw, 3.375rem)',
-                  letterSpacing: '-0.5px',
-                  color: '#203B28'
+                  fontSize: "clamp(2rem, 4.5vw, 3.5rem)",
+                  lineHeight: "clamp(2.25rem, 4.5vw, 3.375rem)",
+                  letterSpacing: "-0.5px",
+                  color: "#203B28",
                 }}
               >
                 Give Crypto transforms charitable giving across Africa
@@ -52,105 +52,107 @@ const About = () => {
             </div>
 
             {/* Right Column - Description Text */}
-            <div>
-              <p 
+            <div className="lg:w-1/2">
+              <p
                 className="font-['SF_Pro_Rounded'] font-normal"
                 style={{
-                  fontSize: 'clamp(1rem, 2vw, 1.25rem)',
-                  lineHeight: 'clamp(1.5rem, 3vw, 1.75rem)',
-                  letterSpacing: '0px',
-                  color: '#00000073'
+                  fontSize: "clamp(0.875rem, 1.8vw, 1.25rem)",
+                  lineHeight: "clamp(1.375rem, 2.5vw, 1.75rem)",
+                  letterSpacing: "0px",
+                  color: "#00000073",
                 }}
               >
-                With over 14,000 NGOs in Uganda alone, many struggle to access timely and transparent funding. Traditional donations are often slow and cumbersome, despite mobile money platforms like MTN Mobile Money handling over UGX 435 billion daily.
-                <br /><br />
-                Give Crypto bridges the gap: donors send crypto, and NGOs receive funds instantly as mobile money or bank deposits — fast, secure, and borderless.
+                With over 14,000 NGOs in Uganda alone, many struggle to access
+                timely and transparent funding. Traditional donations are often
+                slow and cumbersome, despite mobile money platforms like MTN
+                Mobile Money handling over UGX 435 billion daily.
+                <br />
+                <br />
+                Give Crypto bridges the gap: donors send crypto, and NGOs
+                receive funds instantly as mobile money or bank deposits — fast,
+                secure, and borderless.
               </p>
             </div>
           </div>
 
           {/* Full Width Image */}
-          <div className="w-full">
+          <div className="w-full mt-4">
             <img
               src={AboutImage}
               alt="Give Crypto Impact"
-              className="w-full h-auto rounded-lg"
+              className="w-full h-auto rounded-lg object-cover"
             />
           </div>
         </div>
       </section>
 
       {/* Purpose & Vision Section */}
-      <section className="py-16 lg:py-20 px-4 sm:px-6 lg:px-8 bg-[#FFFAE9]">
+      <section className="py-12 md:py-16 lg:py-20 px-4 sm:px-6 lg:px-8 bg-[#FFFAE9]">
         <div className="container mx-auto max-w-6xl">
-          <div className="grid lg:grid-cols-2 gap-6 lg:gap-8 items-stretch">
+          <div className="flex flex-col lg:flex-row gap-6 lg:gap-8">
             {/* Left Card - Purpose & Vision */}
-            <Card 
-              className="p-4 lg:p-6 flex flex-col"
+            <Card
+              className="lg:w-1/2 p-4 sm:p-5 lg:p-6 flex flex-col"
               style={{
-                backgroundColor: '#187B43',
-                borderRadius: '20px',
-                paddingTop: 'clamp(16px, 3vw, 16px)',
-                paddingRight: 'clamp(20px, 4vw, 35px)',
-                paddingBottom: 'clamp(14px, 3vw, 14px)',
-                paddingLeft: 'clamp(20px, 4vw, 35px)',
-                width: '100%',
-                minHeight: 'clamp(300px, 40vw, 387px)'
+                backgroundColor: "#187B43",
+                borderRadius: "20px",
+                minHeight: "clamp(280px, 40vw, 387px)",
               }}
             >
-              <h2 
-                className="font-['SF_Pro_Rounded'] font-semibold mb-6 lg:mb-8 whitespace-nowrap"
+              <h2
+                className="font-['SF_Pro_Rounded'] font-semibold mb-4 sm:mb-6 lg:mb-8"
                 style={{
-                  fontSize: 'clamp(2rem, 5vw, 3.5rem)',
-                  lineHeight: 'clamp(2.5rem, 6vw, 4.5rem)',
-                  letterSpacing: '0px',
-                  color: '#FFFFFF'
+                  fontSize: "clamp(1.75rem, 4vw, 3.5rem)",
+                  lineHeight: "clamp(2rem, 5vw, 4.5rem)",
+                  letterSpacing: "0px",
+                  color: "#FFFFFF",
                 }}
               >
                 Our Purpose & Vision
               </h2>
 
               {/* Mission Section */}
-              <div 
-                className="mb-4 lg:mb-6 p-3 lg:p-4 rounded-lg flex-1"
+              <div
+                className="mb-3 sm:mb-4 lg:mb-6 p-3 sm:p-4 rounded-lg flex-1"
                 style={{
-                  backgroundColor: '#FFFFFF0D'
+                  backgroundColor: "#FFFFFF0D",
                 }}
               >
                 <div className="flex justify-between items-start h-full">
-                  <div className="flex-1">
-                    <p className="font-['SF_Pro_Rounded']">
-                      <span 
+                  <div className="flex-1 pr-2 sm:pr-3">
+                    <p className="font-['SF_Pro_Rounded'] break-words">
+                      <span
                         style={{
-                          fontWeight: '700',
-                          fontSize: 'clamp(0.875rem, 2vw, 1.125rem)',
-                          lineHeight: 'clamp(1.25rem, 3vw, 1.625rem)',
-                          letterSpacing: '0%',
-                          color: '#FFFFFFF2'
+                          fontWeight: "700",
+                          fontSize: "clamp(0.75rem, 1.5vw, 1.125rem)",
+                          lineHeight: "clamp(1.125rem, 2.5vw, 1.625rem)",
+                          letterSpacing: "0%",
+                          color: "#FFFFFFF2",
                         }}
                       >
-                        MISSION:{' '}
+                        MISSION:{" "}
                       </span>
-                      <span 
+                      <span
                         style={{
-                          fontWeight: '600',
-                          fontSize: 'clamp(0.875rem, 2vw, 1.125rem)',
-                          lineHeight: 'clamp(1.25rem, 3vw, 1.625rem)',
-                          letterSpacing: '0%',
-                          color: '#FFFFFFF2'
+                          fontWeight: "600",
+                          fontSize: "clamp(0.75rem, 1.5vw, 1.125rem)",
+                          lineHeight: "clamp(1.125rem, 2.5vw, 1.625rem)",
+                          letterSpacing: "0%",
+                          color: "#FFFFFFF2",
                         }}
                       >
-                        To normalize crypto-powered donations across Africa, making them fast, secure, and impactful
+                        To normalize crypto-powered donations across Africa,
+                        making them fast, secure, and impactful
                       </span>
                     </p>
                   </div>
-                  <div className="ml-3 lg:ml-4 flex-shrink-0">
+                  <div className="ml-2 sm:ml-3 lg:ml-4 flex-shrink-0 mt-1">
                     <img
                       src={Group1Logo}
                       alt="Mission"
-                      className="w-8 h-8 lg:w-10 lg:h-10 object-contain rounded-full"
+                      className="w-6 h-6 sm:w-8 sm:h-8 lg:w-10 lg:h-10 object-contain"
                       style={{
-                        transform: 'rotate(-180deg)'
+                        transform: "rotate(-180deg)",
                       }}
                     />
                   </div>
@@ -158,46 +160,47 @@ const About = () => {
               </div>
 
               {/* Vision Section */}
-              <div 
-                className="p-3 lg:p-4 rounded-lg flex-1"
+              <div
+                className="p-3 sm:p-4 rounded-lg flex-1"
                 style={{
-                  backgroundColor: '#FFFFFF0D'
+                  backgroundColor: "#FFFFFF0D",
                 }}
               >
                 <div className="flex justify-between items-start h-full">
-                  <div className="flex-1">
-                    <p className="font-['SF_Pro_Rounded']">
-                      <span 
+                  <div className="flex-1 pr-2 sm:pr-3">
+                    <p className="font-['SF_Pro_Rounded'] break-words">
+                      <span
                         style={{
-                          fontWeight: '700',
-                          fontSize: 'clamp(0.875rem, 2vw, 1.125rem)',
-                          lineHeight: 'clamp(1.25rem, 3vw, 1.625rem)',
-                          letterSpacing: '0%',
-                          color: '#FFFFFFF2'
+                          fontWeight: "700",
+                          fontSize: "clamp(0.75rem, 1.5vw, 1.125rem)",
+                          lineHeight: "clamp(1.125rem, 2.5vw, 1.625rem)",
+                          letterSpacing: "0%",
+                          color: "#FFFFFFF2",
                         }}
                       >
-                        VISION:{' '}
+                        VISION:{" "}
                       </span>
-                      <span 
+                      <span
                         style={{
-                          fontWeight: '500',
-                          fontSize: 'clamp(0.875rem, 2vw, 1.125rem)',
-                          lineHeight: 'clamp(1.25rem, 3vw, 1.625rem)',
-                          letterSpacing: '0%',
-                          color: '#FFFFFFF2'
+                          fontWeight: "500",
+                          fontSize: "clamp(0.75rem, 1.5vw, 1.125rem)",
+                          lineHeight: "clamp(1.125rem, 2.5vw, 1.625rem)",
+                          letterSpacing: "0%",
+                          color: "#FFFFFFF2",
                         }}
                       >
-                        A future where generosity is instant, transparent, and borderless, with crypto as the new norm for giving
+                        A future where generosity is instant, transparent, and
+                        borderless, with crypto as the new norm for giving
                       </span>
                     </p>
                   </div>
-                  <div className="ml-3 lg:ml-4 flex-shrink-0">
+                  <div className="ml-2 sm:ml-3 lg:ml-4 flex-shrink-0 mt-1">
                     <img
                       src={Group1Logo}
                       alt="Vision"
-                      className="w-8 h-8 lg:w-10 lg:h-10 object-contain rounded-full"
+                      className="w-6 h-6 sm:w-8 sm:h-8 lg:w-10 lg:h-10 object-contain"
                       style={{
-                        transform: 'rotate(-180deg)'
+                        transform: "rotate(-180deg)",
                       }}
                     />
                   </div>
@@ -206,12 +209,12 @@ const About = () => {
             </Card>
 
             {/* Right Card - Image */}
-            <div className="flex justify-center items-stretch">
+            <div className="lg:w-1/2 flex justify-center items-center">
               <div className="w-full h-full flex items-center justify-center">
                 <img
                   src={GiveWater}
                   alt="Give Water Initiative"
-                  className="w-full h-full max-h-[300px] lg:max-h-[387px] object-cover rounded-lg"
+                  className="w-full h-full max-h-[250px] sm:max-h-[300px] lg:max-h-[387px] object-cover rounded-lg"
                 />
               </div>
             </div>
@@ -220,41 +223,41 @@ const About = () => {
       </section>
 
       {/* Impact Section */}
-      <section className="py-16 lg:py-20 px-4 sm:px-6 lg:px-8">
+      <section className="py-12 md:py-16 lg:py-20 px-4 sm:px-6 lg:px-8">
         <div className="container mx-auto max-w-6xl">
-          <h2 
-            className="font-['SF_Pro_Rounded'] font-semibold text-center mb-12 lg:mb-16"
+          <h2
+            className="font-['SF_Pro_Rounded'] font-semibold text-center mb-8 md:mb-12 lg:mb-16"
             style={{
-              fontSize: 'clamp(2.5rem, 5vw, 3.5rem)',
-              lineHeight: 'clamp(2.75rem, 5.5vw, 3.75rem)',
-              letterSpacing: '-1px',
-              color: '#203B28'
+              fontSize: "clamp(1.75rem, 4vw, 3.5rem)",
+              lineHeight: "clamp(2rem, 4.5vw, 3.75rem)",
+              letterSpacing: "-0.5px",
+              color: "#203B28",
             }}
           >
             Our Impact
           </h2>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 md:gap-8">
             {/* Total Donations */}
-            <div className="text-center">
-              <div 
+            <div className="text-center p-4">
+              <div
                 className="font-['SF_Pro_Rounded'] font-semibold mb-2"
                 style={{
-                  fontSize: 'clamp(2.5rem, 6vw, 4rem)',
-                  lineHeight: 'clamp(3rem, 7vw, 3.75rem)',
-                  letterSpacing: '-1px',
-                  color: '#F0B90B'
+                  fontSize: "clamp(2rem, 5vw, 4rem)",
+                  lineHeight: "clamp(2.5rem, 6vw, 3.75rem)",
+                  letterSpacing: "-1px",
+                  color: "#F0B90B",
                 }}
               >
                 $1.2M+
               </div>
-              <p 
+              <p
                 className="font-['SF_Pro_Rounded'] font-medium"
                 style={{
-                  fontSize: 'clamp(1rem, 2vw, 1.25rem)',
-                  lineHeight: 'clamp(1.5rem, 3vw, 1.75rem)',
-                  letterSpacing: '0%',
-                  color: '#2D2D2D'
+                  fontSize: "clamp(0.875rem, 1.8vw, 1.25rem)",
+                  lineHeight: "clamp(1.25rem, 2.5vw, 1.75rem)",
+                  letterSpacing: "0%",
+                  color: "#2D2D2D",
                 }}
               >
                 Total donations received
@@ -262,25 +265,25 @@ const About = () => {
             </div>
 
             {/* NGOs Onboarded */}
-            <div className="text-center">
-              <div 
+            <div className="text-center p-4">
+              <div
                 className="font-['SF_Pro_Rounded'] font-semibold mb-2"
                 style={{
-                  fontSize: 'clamp(2.5rem, 6vw, 4rem)',
-                  lineHeight: 'clamp(3rem, 7vw, 3.75rem)',
-                  letterSpacing: '-1px',
-                  color: '#F0B90B'
+                  fontSize: "clamp(2rem, 5vw, 4rem)",
+                  lineHeight: "clamp(2.5rem, 6vw, 3.75rem)",
+                  letterSpacing: "-1px",
+                  color: "#F0B90B",
                 }}
               >
                 150+
               </div>
-              <p 
+              <p
                 className="font-['SF_Pro_Rounded'] font-medium"
                 style={{
-                  fontSize: 'clamp(1rem, 2vw, 1.25rem)',
-                  lineHeight: 'clamp(1.5rem, 3vw, 1.75rem)',
-                  letterSpacing: '0%',
-                  color: '#2D2D2D'
+                  fontSize: "clamp(0.875rem, 1.8vw, 1.25rem)",
+                  lineHeight: "clamp(1.25rem, 2.5vw, 1.75rem)",
+                  letterSpacing: "0%",
+                  color: "#2D2D2D",
                 }}
               >
                 NGOs onboarded
@@ -288,33 +291,34 @@ const About = () => {
             </div>
 
             {/* Countries Supported */}
-            <div className="text-center">
+            <div className="text-center p-4">
               <div className="flex items-center justify-center gap-2 sm:gap-3 mb-2">
-                <div 
+                <div
                   className="font-['SF_Pro_Rounded'] font-semibold"
                   style={{
-                    fontSize: 'clamp(2.5rem, 6vw, 4rem)',
-                    lineHeight: 'clamp(3rem, 7vw, 3.75rem)',
-                    letterSpacing: '-1px',
-                    color: '#F0B90B'
+                    fontSize: "clamp(2rem, 5vw, 4rem)",
+                    lineHeight: "clamp(2.5rem, 6vw, 3.75rem)",
+                    letterSpacing: "-1px",
+                    color: "#F0B90B",
                   }}
                 >
                   1
                 </div>
                 {/* Uganda Image Container */}
-                <div 
+                <div
                   className="rounded-full border-[1.4px] border-white flex items-center justify-center overflow-hidden relative flex-shrink-0"
                   style={{
-                    width: 'clamp(40px, 8vw, 60px)',
-                    height: 'clamp(40px, 8vw, 60px)',
-                    background: 'linear-gradient(180deg, #CEFDE2 0%, #23D36E 100%)',
+                    width: "clamp(35px, 7vw, 60px)",
+                    height: "clamp(35px, 7vw, 60px)",
+                    background:
+                      "linear-gradient(180deg, #CEFDE2 0%, #23D36E 100%)",
                     boxShadow: `
                       0px 0px 0.53px 0px #B8B8B87A,
                       0px 0.53px 0.53px 0px #B8B8B86B,
                       0px 1.6px 1.06px 0px #B8B8B83D,
                       0px 2.66px 1.06px 0px #B8B8B812,
                       0px 4.26px 1.06px 0px #B8B8B803
-                    `
+                    `,
                   }}
                 >
                   <img
@@ -324,13 +328,13 @@ const About = () => {
                   />
                 </div>
               </div>
-              <p 
+              <p
                 className="font-['SF_Pro_Rounded'] font-medium"
                 style={{
-                  fontSize: 'clamp(1rem, 2vw, 1.25rem)',
-                  lineHeight: 'clamp(1.5rem, 3vw, 1.75rem)',
-                  letterSpacing: '0%',
-                  color: '#2D2D2D'
+                  fontSize: "clamp(0.875rem, 1.8vw, 1.25rem)",
+                  lineHeight: "clamp(1.25rem, 2.5vw, 1.75rem)",
+                  letterSpacing: "0%",
+                  color: "#2D2D2D",
                 }}
               >
                 Countries supported
@@ -341,66 +345,65 @@ const About = () => {
       </section>
 
       {/* Team Section */}
-      <section className="py-16 lg:py-20 px-4 sm:px-6 lg:px-8">
+      <section className="py-12 md:py-16 lg:py-20 px-4 sm:px-6 lg:px-8">
         <div className="container mx-auto max-w-6xl">
-          <h2 
-            className="font-['SF_Pro_Rounded'] font-semibold text-center mb-12 lg:mb-16"
+          <h2
+            className="font-['SF_Pro_Rounded'] font-semibold text-center mb-8 md:mb-12 lg:mb-16"
             style={{
-              fontSize: 'clamp(2.5rem, 5vw, 3.5rem)',
-              lineHeight: 'clamp(2.75rem, 5.5vw, 3.75rem)',
-              letterSpacing: '-1px',
-              color: '#203B28'
+              fontSize: "clamp(1.75rem, 4vw, 3.5rem)",
+              lineHeight: "clamp(2rem, 4.5vw, 3.75rem)",
+              letterSpacing: "-0.5px",
+              color: "#203B28",
             }}
           >
             Meet the Team
           </h2>
 
-          <div className="flex justify-center lg:justify-end">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-6 w-full max-w-4xl lg:max-w-5xl">
+          <div className="flex justify-center">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 w-full max-w-4xl mx-auto">
               {teamMembers.map((member, index) => (
                 <div
                   key={index}
-                  className="text-center p-3 lg:p-4 flex flex-col items-center mx-auto"
+                  className="text-center p-3 sm:p-4 flex flex-col items-center mx-auto w-full"
                   style={{
-                    backgroundColor: '#F5FBF6',
-                    borderRadius: '20px',
-                    border: '3px solid #E7F6EB',
-                    boxShadow: '-5px 4px 8px 0px #FFFFFF2E inset',
-                    width: '100%',
-                    maxWidth: 'clamp(200px, 30vw, 220px)',
-                    minHeight: 'clamp(280px, 40vw, 320px)'
+                    backgroundColor: "#F5FBF6",
+                    borderRadius: "20px",
+                    border: "3px solid #E7F6EB",
+                    boxShadow: "-5px 4px 8px 0px #FFFFFF2E inset",
+                    maxWidth: "280px",
+                    minHeight: "clamp(260px, 35vw, 320px)",
                   }}
                 >
-                  <div className="mb-3 lg:mb-4 overflow-hidden rounded-lg w-full flex justify-center">
+                  <div className="mb-3 sm:mb-4 overflow-hidden rounded-lg w-full flex justify-center">
                     <img
                       src={member.image}
                       alt={member.name}
                       className="object-cover"
                       style={{
-                        width: 'clamp(140px, 25vw, 160px)',
-                        height: 'clamp(160px, 30vw, 180px)',
+                        width: "clamp(120px, 20vw, 160px)",
+                        height: "clamp(140px, 25vw, 180px)",
                       }}
                     />
                   </div>
-                  <div className="flex-1 flex flex-col justify-center">
-                    <h3 
-                      className="font-['SF_Pro_Rounded'] font-semibold mb-1"
+                  <div className="flex-1 flex flex-col justify-center px-2">
+                    <h3
+                      className="font-['SF_Pro_Rounded'] font-semibold mb-1 break-words"
                       style={{
-                        fontSize: 'clamp(0.875rem, 2vw, 1rem)',
-                        lineHeight: 'clamp(1.125rem, 2.5vw, 1.25rem)',
-                        letterSpacing: '0%',
-                        color: '#2D2D2D'
+                        fontSize: "clamp(0.875rem, 1.8vw, 1.125rem)",
+                        lineHeight: "clamp(1.125rem, 2.2vw, 1.375rem)",
+                        letterSpacing: "0%",
+                        color: "#2D2D2D",
                       }}
                     >
                       {member.name}
                     </h3>
-                    <p 
-                      className="font-['SF_Pro_Rounded'] font-medium"
+                    <p
+                      className="font-['SF_Pro_Rounded'] font-medium break-words"
                       style={{
-                        fontSize: 'clamp(0.75rem, 1.5vw, 0.8125rem)',
-                        lineHeight: '132%',
-                        letterSpacing: '0%',
-                        color: '#888B8E'
+                        fontSize: "clamp(0.75rem, 1.3vw, 0.875rem)",
+                        lineHeight: "132%",
+                        letterSpacing: "0%",
+                        color: "#888B8E",
                       }}
                     >
                       {member.role}
@@ -412,7 +415,8 @@ const About = () => {
           </div>
         </div>
       </section>
-  {/* Footer Component */}
+
+      {/* Footer Component */}
       <Footer />
     </div>
   );
