@@ -1,76 +1,75 @@
 ![Here We Go](https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3dDI0ZjBjbzVzNzN6a3FvOHp2YjdrczJka3Q0ZDdjajhtMms3YzVtMSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/DCpLursKRfIvS/giphy.gif)
 
-# Access to Clean Water, Powered by SandiAI 💧
+# Your Crypto Can Change Lives 🌍
 
-**DayLight Solar Energies** helps organised groups of farmers, schools, and savings groups get clean water — it's fast, automated, and requires no upfront payments.
+**GiveCrypto** connects global donors with African NGOs — enabling instant, borderless crypto donations that arrive as mobile money. No delays. No borders. No complexity.
 
-- **Get Financing**
-- **Talk to Us**
-- **Solar Energy Solutions**
-
----
-
-## Welcome to DayLight Solar Energies ☀️
-
-At DayLight Solar Energies, we believe everyone deserves access to clean water, no matter where they live. That's why we've created the **WaterCredit platform** — an easy-to-use, AI-powered service designed to help farmers, schools, savings groups, and communities like yours access affordable financing for water, sanitation, and irrigation systems.
-
-We know securing funding for essential projects like clean water systems can feel overwhelming. That’s why our platform uses **AI** and a **friendly chatbot** to guide you through the entire process — from understanding your financing needs to getting the water solutions you need.
-
-- [See more about us](https://sandidotai.com)
-- [See how SandiAI works in real life](https://sandidotai.com)
+- **Donate Now**
+- **Register Your NGO**
+- **See How It Works**
 
 ---
 
-## Our WhatsApp-Based Process is Simple and Familiar 💬
+## Welcome to GiveCrypto 💛
 
-### 1. Start by Logging In
+At GiveCrypto, we believe geography should never stand between generosity and impact. That's why we built a platform that lets donors anywhere in the world send crypto to African NGOs, who receive it instantly in their local currency via MTN Mobile Money or Airtel Money — no crypto knowledge required on either side.
 
-Enter your group number to unlock personalized access. **SandiAI** will greet you and know exactly who you are, ready to help with water solutions.
+We know cross-border giving can feel complicated. That's why GiveCrypto handles everything — currency conversion, compliance, and disbursement — so donors can give in seconds and NGOs can focus on their mission.
 
-### 2. Share Your Water Needs
-
-Quickly share your water requirements — like tank type and size — using simple, guided prompts. Our chatbot understands your needs instantly.
-
-### 3. Get Loan Options Instantly
-
-SandiAI checks multiple lenders and shows the best financing offers for your needs. Pick the offer you like, download the form, and upload it — all right in the chat.
+- [See our NGOs](https://thegivecrypto.com)
+- [See how GiveCrypto works](https://thegivecrypto.com)
 
 ---
 
-## Ready to Start the Conversation?
+## How It Works — Simple on Both Sides 💬
 
-- [💬 Chat on WhatsApp](https://sandidotai.com)
-- [📘 Learn More](https://sandidotai.com)
+### 1. Donors Browse & Give
 
----
+Visit GiveCrypto, explore verified African NGOs, select a cause, and send crypto directly from your wallet. The whole process takes under two minutes.
 
-## Finance Solutions that Make an Impact 💡
+### 2. We Handle the Conversion
 
-Through our platform, you can secure financing for what matters most:
+GiveCrypto automatically converts your crypto donation at real-time rates — no manual steps, no exchange accounts, no friction.
 
-### ✅ Irrigation Systems
+### 3. NGOs Receive Instantly
 
-Drip and sprinkler systems for farmers who need efficient water use.
-
-### ✅ Rain Water Harvesting
-
-Capture and store rainwater to provide a reliable water supply.
-
-### ✅ Sanitation Infrastructure
-
-Latrines, handwashing stations, and filtration units for schools and communities.
-
-### ✅ Village Water Systems
-
-Clean water and sanitation solutions for entire communities.
+The NGO receives a mobile money notification — UGX lands in their MTN or Airtel account instantly, just like any other mobile money transfer. No crypto wallet needed.
 
 ---
 
-## Built with React + MUI ⚛️🎨
+## Ready to Make an Impact?
 
-Our modern user interface and responsive design are powered by **React** and **Material UI (MUI)**, delivering a fast, accessible experience across devices.
+- [💛 Donate Now](https://givecrypto.netlify.app)
+- [📋 Register Your NGO](https://givecrypto.netlify.app/register)
 
 ---
 
-Visit the live site: [https://sandidotai.com](https://sandidotai.com)
-# GIVECRYPTO
+## What Your Crypto Can Fund 💡
+
+Through GiveCrypto, donors worldwide are powering real change across Uganda and East Africa:
+
+### ✅ Street Child Rehabilitation
+
+Supporting shelters, education programs, and safe spaces for vulnerable children in urban Uganda.
+
+### ✅ Clean Water Access
+
+Funding boreholes, water tanks, and filtration systems for communities without reliable water supply.
+
+### ✅ Girls' Education
+
+Sponsoring school fees, sanitary supplies, and learning materials for girls at risk of dropping out.
+
+### ✅ Community Health
+
+Equipping local health centers, funding medical outreach, and supporting maternal health initiatives.
+
+---
+
+## Built for Impact, Built with Modern Tech ⚛️
+
+GiveCrypto is built on a modern, scalable stack — **Angular frontend**, **Node.js/Spring Boot backend**, and **PostgreSQL** — delivering a fast, secure, and accessible experience across devices. Currently integrating **Open Payments APIs** and **Interledger Protocol** for fully interoperable, open payment infrastructure.
+
+---
+
+Visit the live site: [https://thegivecrypto.com](https://thegivecrypto.com)
